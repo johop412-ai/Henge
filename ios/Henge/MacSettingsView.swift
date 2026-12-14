@@ -8,7 +8,7 @@ struct MacSettingsView: View {
     @State private var confirmDelete = false
     @State private var movingExport = false
     @State private var askingAboutAccount = false
-    @AppStorage("henge.cpus") private var cpus = 4
+    @AppStorage("henge.cpus") private var cpus = 2
 
     init(mac: VirtualMac) { _mac = State(initialValue: mac) }
 

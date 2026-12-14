@@ -35,7 +35,7 @@ struct MacOSRelease: Identifiable, Hashable {
     ]
 
     /// Selected in the Install tab when nothing is downloaded yet: the one Henge is tested with most.
-    static let recommended = all.first { $0.id == "24G90" } ?? all[0]
+    static let recommended = all.first { $0.id == "22G120" } ?? all[0] // A13 test: Ventura first
 }
 
 /// Downloads a restore image and installs it on a new virtual Mac, on the

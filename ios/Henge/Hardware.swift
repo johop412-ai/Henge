@@ -53,15 +53,25 @@ enum Device {
     }
 
     /// The virtual CPU offers Armv8.5 instructions (core/sysreg.c), and macOS uses them. They run as
-    /// they are, so the chip needs them too: A14, M1 and later, which is iPhone13,x and iPad13,x up.
+    /// they are, so upstream Henge needs A14, M1 and later (iPhone13,x and iPad13,x up).
+    /// A13 test build: allow iPhone12,x / iPad12,x through so the first Armv8.5 instruction
+    /// macOS actually executes on A13 can be found from henge.log. This does not make A13
+    /// supported; it only removes the install gate for diagnosis.
     static let chipTooOld: Bool = {
         let model = HengeLog.deviceModel
         guard model.hasPrefix("iPhone") || model.hasPrefix("iPad"),
               let major = Int(model.drop { !$0.isNumber }.prefix { $0.isNumber }) else { return false }
-        return major < 13
+        return major < 12
     }()
 
-    static let chipTooOldText = "macOS won't run on this \(name). Henge needs an A14 or M1 chip or newer."
+    static let isA13Experimental: Bool = {
+        let model = HengeLog.deviceModel
+        guard model.hasPrefix("iPhone") || model.hasPrefix("iPad"),
+              let major = Int(model.drop { !$0.isNumber }.prefix { $0.isNumber }) else { return false }
+        return major == 12
+    }()
+
+    static let chipTooOldText = "macOS won't run on this \(name). This test build needs an A13 chip or newer."
 
     /// What this device is called and the chip it has, for a Mac that reports its host
     /// (MacSettingsView → About This Mac). The table and the icon-snapping live in

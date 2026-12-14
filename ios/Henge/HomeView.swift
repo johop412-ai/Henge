@@ -73,6 +73,9 @@ struct HomeView: View {
         if Device.chipTooOld {
             NoticeRow(symbol: "exclamationmark.triangle.fill", text: Device.chipTooOldText, tint: Desk.bad)
         }
+        if Device.isA13Experimental {
+            NoticeRow(symbol: "flask.fill", text: "A13 test build: macOS is not supported on this chip yet and may crash. Use Ventura, 2 GB RAM and 2 CPUs, then share henge.log from Settings.", tint: Desk.warn)
+        }
         if installer.busy {
             Button { tab = .install } label: {
                 NoticeRow(symbol: "arrow.down.circle.fill", text: "Installing \(installer.machineName)…", trailing: "See")
@@ -160,7 +163,7 @@ private struct MacHero: View {
     let start: () -> Void
     let turnOnJIT: () -> Void
     let jitNote: String?
-    @AppStorage("henge.cpus") private var cpus = 4
+    @AppStorage("henge.cpus") private var cpus = 2
 
     var body: some View {
         VStack(spacing: 0) {
