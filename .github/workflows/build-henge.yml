@@ -19,8 +19,8 @@ on:
   push:
     branches: [a13-test]
 
-  permissions:
-    contents: write
+permissions:
+  contents: write
   
 env:
   HUSK: ${{ github.workspace }}/Husk
