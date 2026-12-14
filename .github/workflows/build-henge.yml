@@ -16,7 +16,12 @@ name: Build Henge IPA
 # Manual only (Actions tab > Build Henge IPA > Run workflow): pushes to main don't build an IPA.
 on:
   workflow_dispatch: {}
+  push:
+    branches: [a13-test]
 
+  permissions:
+    contents: write
+  
 env:
   HUSK: ${{ github.workspace }}/Husk
   # The Makefile takes its slirp headers from IOS_DEPS, not HUSK:
@@ -118,3 +123,16 @@ jobs:
           name: Henge-tipa-${{ github.sha }}
           path: /Users/runner/Desktop/Henge.tipa
           if-no-files-found: error
+
+      - name: Publish A13 test release
+        if: github.ref == 'refs/heads/a13-test'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="a13-test-${{ github.run_number }}"
+          gh release create "$tag" /Users/runner/Desktop/Henge.ipa /Users/runner/Desktop/Henge.tipa \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Henge A13 test ${{ github.run_number }}" \
+            --notes "Experimental A13 test build. Unsigned IPA: sign with LCSign, enable JIT with StikDebug, then try macOS Ventura with 2 GB RAM and 2 CPUs. A13 is not supported upstream and macOS may crash; share henge.log from Settings after testing." \
+            --prerelease
+  
